@@ -2,6 +2,7 @@ const PORT = process.env.PORT || 8000;
 const express = require("express");
 const cors = require("cors");
 const axios = require("axios");
+const rateLimiter = require("express-rate-limit");
 require("dotenv").config();
 
 const app = express();
