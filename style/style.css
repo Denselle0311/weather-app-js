@@ -167,6 +167,38 @@ footer {
   cursor: pointer;
 }
 
+.weather-other {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 24px;
+  /* border: 1px solid brown; */
+}
+
+.weather-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.weather-text {
+  color: #d0d3d7;
+}
+
+.weather-description {
+  font-weight: 600;
+}
+
+.weather-info {
+  display: flex;
+  justify-content: space-between;
+}
+
+.info-icon-wrapper {
+  display: flex;
+  gap: 16px;
+}
+
 .glass-card {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(20px);
