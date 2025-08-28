@@ -1,0 +1,66 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+:root {
+  --header-height: 50px;
+  --footer-height: 50px;
+}
+
+body {
+  min-height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+header {
+  height: var(--header-height);
+  background-color: slategrey;
+}
+
+footer {
+  height: var(--footer-height);
+  background-color: slategray;
+}
+
+.main {
+  display: flex;
+  height: calc(100vh - (var(--header-height) + var(--footer-height)));
+  justify-content: space-between;
+  background-image: url(/src/images/afternoon-sky.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: white;
+}
+
+/* display */
