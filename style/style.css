@@ -74,3 +74,40 @@ footer {
   /* border: 1px solid orangered; */
   padding-bottom: 5rem;
 }
+.weather-display {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  min-height: 50px;
+  max-height: 100px;
+  gap: 16px;
+  /* border: 1px solid red; */
+  padding: 2rem;
+}
+
+.weather-temp {
+  font-size: 5rem;
+}
+
+.weather-content {
+  display: flex;
+}
+.weather-content .wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.weather-content .weather-country {
+  font-size: 3rem;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.weather-content .weather-datetime {
+  text-wrap: nowrap;
+}
+
+.weather-display .weather-icon {
+  border-radius: 50%;
+}
+
+/* aside */
