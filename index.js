@@ -6,7 +6,15 @@ require("dotenv").config();
 
 const app = express();
 
+// @ts-ignore
+const limiter = rateLimiter({
+  windowMS: 60 * 60 * 1000,
+  limit: 15,
+  legacyHeaders: false,
+});
+
 app.use(cors());
+// app.use(limiter);
 
 const OPEN_WEATHER_BASE_URL = process.env.OPEN_WEATHER_BASE_URL;
 const OPEN_WEATHER_GEO_URL = process.env.OPEN_WEATHER_GEO_URL;
