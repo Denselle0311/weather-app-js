@@ -8,21 +8,26 @@ const app = express();
 
 app.use(cors());
 
-const API_KEY = process.env.VISUAL_CROSSING_KEY;
-const API_BASE_URL =
-  "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
+const OPEN_WEATHER_BASE_URL = process.env.OPEN_WEATHER_BASE_URL;
+const OPEN_WEATHER_GEO_URL = process.env.OPEN_WEATHER_GEO_URL;
+const OPEN_WEATHER_KEY = process.env.OPEN_WEATHER_KEY;
 
 app.get("/", (req, res) => {
   res.send("welcome");
 });
 
-app.get("/weather/:location", (req, res) => {
+app.get("/weather/:location", (req, res, next) => {
   const LOCATION = req.params.location;
   console.log(req.params.location);
-  axios
-    .get(`${API_BASE_URL}${LOCATION}/?key=${API_KEY}`)
-    .then((response) => res.json(response.data))
-    .catch((err) => console.error(err));
+
+  getWeather(LOCATION, OPEN_WEATHER_BASE_URL, OPEN_WEATHER_KEY)
+    .then((response) => {
+      console.log("res", response);
+      res.json(response);
+    })
+    .catch((err) => {
+      next(err);
+    });
 });
 
 app.listen(PORT, () => {
