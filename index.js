@@ -30,6 +30,18 @@ app.get("/weather/:location", (req, res, next) => {
     });
 });
 
+app.use(errorMiddleware);
+
+function errorMiddleware(error, request, response, next) {
+  const status = error.status ? error.status : 500;
+  const message = status === 500 ? "Server error!!!" : error.message;
+  const errors = error.error;
+  const reason = error.response?.data;
+  response.status(status).send({ status, message, reason, errors });
+  console.error("reason", reason);
+  console.error("status", status);
+}
+
 app.listen(PORT, () => {
   console.log(`Server running on port: ${PORT}..`);
 });
