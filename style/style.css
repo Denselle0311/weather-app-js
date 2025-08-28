@@ -269,3 +269,36 @@ footer {
   }
 }
 
+@media screen and (max-width: 480px) {
+  .content-wrapper {
+    padding: 0rem;
+  }
+
+  .weather-display {
+    padding: 1rem;
+  }
+
+  .weather-display .weather-temp {
+    font-size: 4rem;
+  }
+
+  .weather-display .weather-icon {
+    height: 80px;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  /* .weather-display {
+    padding: 1rem 0.2rem 1rem 0.2rem;
+  } */
+
+  .weather-display {
+    & .weather-temp {
+      font-size: 3rem;
+    }
+
+    & .weather-country {
+      font-size: 2rem;
+    }
+  }
+}
