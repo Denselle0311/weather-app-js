@@ -127,6 +127,17 @@ footer {
 }
 
 .weather-aside {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  /* border: 1px solid green; */
+  gap: 55px;
+  padding: 2rem;
+  z-index: 10;
+}
 .glass-card {
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(20px);
