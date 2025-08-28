@@ -127,6 +127,13 @@ footer {
 }
 
 .weather-aside {
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
 
 .glass-card::before {
   content: "";
