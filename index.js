@@ -33,3 +33,10 @@ app.get("/weather/:location", (req, res, next) => {
 app.listen(PORT, () => {
   console.log(`Server running on port: ${PORT}..`);
 });
+
+function getWeather(location, url, key) {
+  return axios.get(`${url}q=${location}&appid=${key}`).then((response) => {
+    console.log(response.data);
+    return response.data;
+  });
+}
