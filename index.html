@@ -5,12 +5,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style/style.css">
-  <script src="index.js" type="module"></script>
+  <script src="./src/index.js" type="module"></script>
   <title>Document</title>
 </head>
 
 <body>
+  <header>Weather</header>
+  <main class="main">
+    <button class="switch-metric glass-card" data-metric="celsius">
+      <img class="swap-icon" src="/src/images/swap-icon.png" alt="">
+      <img class="metric-icon" src="/src/images/celsius-icon.png" alt=""></button>
+    <div class="content-wrapper">
+      <div class="weather-display glass-card">
+        <div class="weather-temp">16</div>
+        <div class="weather-content">
+          <span class="wrapper">
+            <div class="weather-country">Manila</div>
+            <div class="weather-datetime">
+              <span class="weather-time">06:09</span>
+              <span class="weather-date"> - Monday, 9 Sep 23</span>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="aside-wrapper">
+      <div class="filter glass-card"></div>
+      <aside class="weather-aside">
+        <div class="search-container">
+          <input type="text" id="search-location-input" placeholder="Search Location...">
+          <button id="search-location-button"><img src="/src/images/search-icon.png" alt=""></button>
+        </div>
+        <div class="weather-other">
+          <span class="title">Weather Details...</span>
+          <div class="weather-detail">
+            <h4 class="weather-description">THUNDERSTORM WITH LIGHT DRIZZLE</h4>
+            <div class="temp-max space-between">
+              <span class="weather-text">Temp max</span>
+              <span class="info-icon-wrapper">
+                <span class="weather-num">19</span>
+                <span class="details-icon"><img src="/src/images/hot-temp-icon.png" alt=""></span>
+              </span>
+            </div>
+            <div class="temp-min space-between">
+              <span class="weather-text">Temp min</span>
+              <span class="info-icon-wrapper">
+                <span class="weather-num">15</span>
+                <span class="details-icon"><img src="/src/images/cold-temp-icon.png" alt=""></span>
+              </span>
+            </div>
+            <div class="weather-humid space-between">
+              <span class="weather-text">Humidity</span>
+              <span class="info-icon-wrapper">
+                <span class="weather-num">58%</span>
+                <span class="details-icon"><img src="/src/images/humidity-icon.png" alt=""></span>
+              </span>
+            </div>
+            <div class="weather-cloud space-between">
+              <span class="weather-text">Cloudy</span>
+              <span class="info-icon-wrapper">
+                <span class="weather-num">69%</span>
+                <span class="details-icon"><img src="/src/images/cloudy-icon.png" alt=""></span>
+              </span>
+            </div>
+            <div class="weather-wind space-between">
+              <span class="weather-text">Wind</span>
+              <span class="info-icon-wrapper">
+                <span class="weather-num">6km/h</span>
+                <span class="details-icon"><img src="/src/images/wind-icon.png" alt=""></span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
 
+  <footer>Weather app</footer>
 </body>
 
 </html>
