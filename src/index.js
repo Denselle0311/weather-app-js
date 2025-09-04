@@ -1,3 +1,5 @@
+import { formattedDate, getCurrentTime } from "../util/date.js";
+import { fToC } from "../util/unit.js";
 
 const input = document.querySelector("#search-location-input");
 const searchBtn = document.querySelector("#search-location-button");
@@ -160,6 +162,11 @@ function renderWeatherDisplay({ temp, country, datetime, icon }) {
   weatherContent.querySelector(".weather-country").textContent =
     country || "n/a";
   // @ts-ignore
+  const date = formattedDate(datetime);
+  const startMinute = createMinuteTime(datetime);
+
+  startMinute();
+  setDate(" - " + date);
   updateWeatherTemp(temp);
   displayWeatherIcon(icon);
 }
@@ -222,6 +229,52 @@ function updateWindSpeed(spd, metric) {
 }
 
 function setDate(date) {
+  const weatherDate = weatherContent?.querySelector(
+    ".weather-datetime .weather-date"
+  );
+  if (weatherDate && date) {
+    weatherDate.textContent = date || "n/a";
+  }
+}
+
+function createMinuteTime(initialMill) {
+  let id = null;
+
+  return () => {
+    if (id) clearInterval(id);
+
+    const updateClock = () => {
+      const { time, inMilli } = getCurrentTime(initialMill);
+
+      updateTime(time);
+      changeBackgroud(inMilli);
+      console.log("update", time);
+    };
+
+    updateClock();
+
+    id = setInterval(updateClock, 60000);
+  };
+}
+
+function updateTime(time) {
+  const weatherTime = weatherContent?.querySelector(
+    ".weather-datetime .weather-time"
+  );
+  if (weatherTime) weatherTime.textContent = time;
+}
+
+function changeBackgroud(timeMilli) {
+  const main = document.querySelector(".main");
+  const time = new Date(timeMilli).getHours();
+
+  const isMorning = time >= 8 && time <= 11;
+  const isAfternoon = time >= 12 && time <= 18;
+
+  main?.classList.add(
+    `${isMorning ? "morning" : isAfternoon ? "afternoon" : "evening"}`
+  );
+}
 
 function getCurrentMetric() {
   // @ts-ignore
