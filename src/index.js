@@ -24,6 +24,27 @@ searchBtn?.addEventListener("click", () => {
     .catch((err) => console.error(err));
 });
 
+switchMetricBtn?.addEventListener("click", (e) => {
+  const currentMetric = getCurrentMetric();
+  const newMetric = currentMetric == "celsius" ? "fahrenheit" : "celsius";
+
+  setCurrentMetric(newMetric);
+  updateMetric(newMetric);
+
+  const currentData = getSessionWeather()[currentName];
+  const temp = currentData.unit[newMetric].temp;
+  const tempMax = currentData.unit[newMetric].tempMax;
+  const tempMin = currentData.unit[newMetric].tempMin;
+  const wind = currentData.unit[newMetric].wind;
+
+  updateWeatherTemp(temp);
+  updateTempMax(tempMax);
+  updateTempMin(tempMin);
+  updateWindSpeed(wind, newMetric);
+
+  console.log(currentData);
+  console.log(newMetric);
+});
 
 function getWeather(url) {
   return fetch(url).then((res) => {
@@ -106,6 +127,15 @@ function displayWeather(data) {
   console.log("coord", coord);
   console.log(formattedDate(datetime));
 
+  const metric = {
+    celsius: "celsius",
+    fahrenheit: "fahrenheit",
+  };
+
+  const currentMetric = getCurrentMetric();
+  const temp = currentMetric == metric.celsius ? celsius : fahrenheit;
+
+  updateMetric(currentMetric);
   renderWeatherDisplay({
     datetime,
     temp: temp.temp,
@@ -192,6 +222,23 @@ function updateWindSpeed(spd, metric) {
 }
 
 function setDate(date) {
+
+function getCurrentMetric() {
+  // @ts-ignore
+  return document.querySelector(".switch-metric").dataset.metric;
+}
+
+function setCurrentMetric(metric) {
+  // @ts-ignore
+  document.querySelector(".switch-metric").dataset.metric = metric;
+}
+
+function updateMetric(metric) {
+  const metricIcon = document.querySelector(".metric-icon");
+  // @ts-ignore
+  if (metricIcon) metricIcon.src = `../src/images/${metric}-icon.png`;
+}
+
 function displayWeatherIcon(icon) {
   weatherContent?.querySelector(".weather-icon")?.remove();
 
