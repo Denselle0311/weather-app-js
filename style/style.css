@@ -61,6 +61,17 @@ footer {
   background-repeat: no-repeat;
   background-size: cover;
   color: white;
+  position: relative;
+}
+
+.main.morning {
+  background-image: url(/src/images/morning-sky.jpg);
+}
+.main.afternoon {
+  background-image: url(/src/images/afternoon-sky.jpg);
+}
+.main.evening {
+  background-image: url(/src/images/night-sky.jpg);
 }
 
 /* display */
@@ -78,6 +89,7 @@ footer {
   align-self: flex-end;
   display: flex;
   align-items: center;
+  justify-content: center;
   min-height: 50px;
   max-height: 100px;
   gap: 16px;
@@ -85,8 +97,33 @@ footer {
   padding: 2rem;
 }
 
+.switch-metric {
+  align-self: flex-start;
+  justify-self: flex-start;
+  display: flex;
+  gap: 2px;
+  border: none;
+  border-radius: 16px;
+  padding: 0.5rem;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  cursor: pointer;
+
+  &:hover {
+    outline: 1px solid white;
+  }
+}
+.swap-icon {
+  height: 25px;
+}
+
+.metric-icon {
+  height: 25px;
+}
+
 .weather-temp {
-  font-size: 5rem;
+  font-size: 4rem;
 }
 
 .weather-content {
@@ -189,14 +226,20 @@ footer {
   font-weight: 600;
 }
 
-.weather-info {
+.space-between {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 .info-icon-wrapper {
   display: flex;
   gap: 16px;
+  align-items: center;
+}
+
+.weather-detail .details-icon img {
+  height: 1.5rem;
 }
 
 .glass-card {
@@ -248,7 +291,8 @@ footer {
   .main {
     justify-content: center;
     align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    padding: 2rem;
   }
 
   .content-wrapper {
@@ -269,7 +313,8 @@ footer {
   }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 550px) {
+  /* 480 */
   .content-wrapper {
     padding: 0rem;
   }
@@ -287,11 +332,21 @@ footer {
   }
 }
 
-@media screen and (max-width: 420px) {
-  /* .weather-display {
-    padding: 1rem 0.2rem 1rem 0.2rem;
-  } */
+@media screen and (max-width: 450px) {
+  .main {
+    padding: 1rem;
+  }
+  .content-wrapper {
+    width: 100%;
+  }
 
+  .weather-display {
+    width: 100%;
+    gap: 8px;
+  }
+}
+
+@media screen and (max-width: 400px) {
   .weather-display {
     & .weather-temp {
       font-size: 3rem;
@@ -299,6 +354,10 @@ footer {
 
     & .weather-country {
       font-size: 2rem;
+    }
+
+    & .weather-icon {
+      height: 60px;
     }
   }
 }
