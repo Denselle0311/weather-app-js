@@ -59,7 +59,6 @@ function getWeather(location, url, key) {
   return axios
     .get(`${url}q=${location}&units=imperial&appid=${key}`)
     .then((response) => {
-    console.log(response.data);
-    return response.data;
-  });
+      return response.data;
+    });
 }
